@@ -46,7 +46,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onResolved }) => {
         <h2 id="bgw-acct-title" style={S.h}>Your free BGameWorld account</h2>
         <p style={S.p}>
           One account for every BGameWorld game: your name on the leaderboards, streaks saved on every device, and the
-          members-only Daily Seven challenge.
+          members-only Daily Challenge: 3 games a day.
         </p>
         <a href={joinUrl("signup")} style={S.primary}>Create free account</a>
         <a href={joinUrl("login")} style={S.secondary}>I already have an account</a>
