@@ -5,10 +5,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#ffffff",
-        surface: "#f6f6f3",
-        "surface-high": "#e2e3e0",
-        rule: "#d3d6da",
+        ink: "#f4f0ea",
+        surface: "#ffffff",
+        "surface-high": "#ece7df",
+        rule: "#e3ddd2",
         paper: "#121212",
         muted: "#5c5c5c",
         faint: "#8b8b86",

@@ -54,7 +54,7 @@ export const Leaderboard: React.FC<{
     `flex items-center justify-between text-sm font-mono px-2 py-1 rounded-md ${you ? "bg-correct-soft text-correct" : "text-paper/80"}`;
 
   return (
-    <div className="w-full bg-surface border border-rule rounded-xl p-4">
+    <div id="leaderboard" className="scroll-mt-24 w-full bg-surface border border-rule rounded-xl p-4">
       <div className="flex items-center gap-1 mb-3">
         <button type="button" onClick={() => setTab("today")} className={tabClass(tab === "today")}>
           <Trophy className="w-3.5 h-3.5" />
