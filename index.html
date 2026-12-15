@@ -25,7 +25,7 @@
         }
         addEventListener("message", onMessage);
         frame.hidden = true; frame.setAttribute("aria-hidden", "true"); frame.tabIndex = -1;
-        frame.src = OLD + "/__bgw-handover.html";
+        frame.src = OLD + "/__bgw-handover";
         document.documentElement.appendChild(frame);
         setTimeout(function () { finish(); }, 8000);
       })();

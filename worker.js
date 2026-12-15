@@ -13,18 +13,19 @@
 const SLUG = "letterezy";
 const OLD_HOST = "letterezy.bgameworld.com";
 const PREFIX = "/play/" + SLUG;
-const HANDOVER = "/__bgw-handover.html";
+// Cloudflare serves the file at /__bgw-handover (and redirects the .html address there).
+const HANDOVER = ["/__bgw-handover", "/__bgw-handover.html"];
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.hostname === OLD_HOST) {
-      if (env.MOVED === "yes" && url.pathname !== HANDOVER) {
+      if (env.MOVED === "yes" && !HANDOVER.includes(url.pathname)) {
         const rest = url.pathname.startsWith(PREFIX + "/") ? url.pathname.slice(PREFIX.length) : url.pathname;
         return Response.redirect("https://bgameworld.com" + PREFIX + rest + url.search, 301);
       }
-      if (url.pathname === HANDOVER) return env.ASSETS.fetch(request);
+      if (HANDOVER.includes(url.pathname)) return env.ASSETS.fetch(request);
     }
 
     if (url.pathname === PREFIX) return Response.redirect(url.origin + PREFIX + "/" + url.search, 301);
