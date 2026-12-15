@@ -52,14 +52,14 @@ const PLAY_CHOICE_KEY = "letterezy.playChoice";
 const SEEN_HELP_KEY = "letterezy.seenHelp";
 
 const OTHER_GAMES = [
-  { name: "Wordezy", url: "https://wordezy.bgameworld.com/" },
-  { name: "Wordezy Search", url: "https://wordezysearch.bgameworld.com/" },
-  { name: "Wordezy Scramble", url: "https://wordezyscramble.bgameworld.com/" },
-  { name: "Wordezy Ladder", url: "https://wordezyladder.bgameworld.com/" },
-  { name: "Mergezy", url: "https://mergezy.bgameworld.com/" },
-  { name: "Sortezy", url: "https://sortezy.bgameworld.com/" },
-  { name: "Lingoezy", url: "https://lingoezy.bgameworld.com/" },
-  { name: "When & Where", url: "https://whenandwhere.bgameworld.com/" },
+  { name: "Wordezy", url: "https://bgameworld.com/play/wordezy/" },
+  { name: "Wordezy Search", url: "https://bgameworld.com/play/wordezy-search/" },
+  { name: "Wordezy Scramble", url: "https://bgameworld.com/play/wordezy-scramble/" },
+  { name: "Wordezy Ladder", url: "https://bgameworld.com/play/wordezy-ladder/" },
+  { name: "Mergezy", url: "https://bgameworld.com/play/mergezy/" },
+  { name: "Sortezy", url: "https://bgameworld.com/play/sortezy/" },
+  { name: "Lingoezy", url: "https://bgameworld.com/play/lingoezy/" },
+  { name: "When & Where", url: "https://bgameworld.com/play/when-and-where/" },
 ];
 
 const Wordmark: React.FC = () => (

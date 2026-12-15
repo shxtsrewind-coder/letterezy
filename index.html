@@ -1,6 +1,36 @@
 <!doctype html>
 <html lang="en" class="dark">
   <head>
+    <script>
+      // Moved from letterezy.bgameworld.com: once per browser, copy over what this game saved
+      // there (see __bgw-handover.html), then reload so the game picks it up.
+      (function () {
+        var OLD = "https:/" + "/letterezy.bgameworld.com", // kept apart so link updates leave it alone
+            FLAG = "bgw-moved:letterezy", TRIES = FLAG + ":tries";
+        if (location.hostname !== "bgameworld.com") return;
+        try { if (localStorage.getItem(FLAG)) return; var n = +(localStorage.getItem(TRIES) || 0); if (n >= 3) return; localStorage.setItem(TRIES, n + 1); } catch (e) { return; }
+        var frame = document.createElement("iframe"), done = false;
+        function finish(changed) {
+          if (done) return; done = true;
+          removeEventListener("message", onMessage); frame.remove();
+          if (changed === undefined) return; // no answer: try again next visit
+          try { localStorage.setItem(FLAG, "1"); localStorage.removeItem(TRIES); } catch (e) {}
+          if (changed) location.reload();
+        }
+        function onMessage(e) {
+          if (e.origin !== OLD || !e.data || e.data.bgwHandover !== 1) return;
+          var items = e.data.items || {}, changed = false;
+          for (var k in items) try { if (localStorage.getItem(k) !== items[k]) { localStorage.setItem(k, items[k]); changed = true; } } catch (x) {}
+          finish(changed);
+        }
+        addEventListener("message", onMessage);
+        frame.hidden = true; frame.setAttribute("aria-hidden", "true"); frame.tabIndex = -1;
+        frame.src = OLD + "/__bgw-handover.html";
+        document.documentElement.appendChild(frame);
+        setTimeout(function () { finish(); }, 8000);
+      })();
+    </script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 
@@ -11,7 +41,7 @@
       content="Use all 25 letters in today's bag to make words and score points. Long words hit the bonus squares; letters you can't use count against you."
     />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://letterezy.bgameworld.com/" />
+    <link rel="canonical" href="https://bgameworld.com/play/letterezy/" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="author" content="bgameworld.com" />
 
@@ -23,8 +53,8 @@
       content="Spell words from today's bag of 25 letters. Long words hit the bonus squares; leftover letters cost you points."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://letterezy.bgameworld.com/" />
-    <meta property="og:image" content="https://letterezy.bgameworld.com/og-image.jpg" />
+    <meta property="og:url" content="https://bgameworld.com/play/letterezy/" />
+    <meta property="og:image" content="https://bgameworld.com/play/letterezy/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -38,7 +68,7 @@
       name="twitter:description"
       content="Spell words from today's bag of 25 letters. Long words hit the bonus squares; leftover letters cost you points."
     />
-    <meta name="twitter:image" content="https://letterezy.bgameworld.com/og-image.jpg" />
+    <meta name="twitter:image" content="https://bgameworld.com/play/letterezy/og-image.jpg" />
     <meta name="twitter:image:alt" content="Letterezy — lettered tiles with point values and a row of bonus squares" />
 
     <!-- Icons & home-screen install -->
@@ -58,8 +88,8 @@
         "@context": "https://schema.org",
         "@type": "VideoGame",
         "name": "Letterezy",
-        "url": "https://letterezy.bgameworld.com/",
-        "image": "https://letterezy.bgameworld.com/og-image.jpg",
+        "url": "https://bgameworld.com/play/letterezy/",
+        "image": "https://bgameworld.com/play/letterezy/og-image.jpg",
         "description": "Use all 25 letters in today's bag to make words and score points. Long words hit the bonus squares; letters you can't use count against you.",
         "genre": [
           "Puzzle",
@@ -172,7 +202,7 @@
       <p>
         Today's bag holds 25 letters, the same for every player. Nine are on your rack at a time: spell words of three letters or more to score their points, and the rack refills from the bag. Long words reach the bonus squares, and any letters left at the end count against you. Letterezy needs JavaScript to play.
       </p>
-      <p>More free games: <a href="https://wordezy.bgameworld.com/">Wordezy</a>, <a href="https://wordezysearch.bgameworld.com/">Wordezy Search</a>, <a href="https://wordezyscramble.bgameworld.com/">Wordezy Scramble</a>, <a href="https://wordezyladder.bgameworld.com/">Wordezy Ladder</a>, <a href="https://sortezy.bgameworld.com/">Sortezy</a>, <a href="https://linkezy.bgameworld.com/">Linkezy</a>, <a href="https://lingoezy.bgameworld.com/">Lingoezy</a>, <a href="https://mergezy.bgameworld.com/">Mergezy</a>, <a href="https://warmezy.bgameworld.com/">Warmezy</a>, <a href="https://doodlezy.bgameworld.com/">Doodlezy</a>, <a href="https://whenandwhere.bgameworld.com/">When &amp; Where</a>.</p>
+      <p>More free games: <a href="https://bgameworld.com/play/wordezy/">Wordezy</a>, <a href="https://bgameworld.com/play/wordezy-search/">Wordezy Search</a>, <a href="https://bgameworld.com/play/wordezy-scramble/">Wordezy Scramble</a>, <a href="https://bgameworld.com/play/wordezy-ladder/">Wordezy Ladder</a>, <a href="https://bgameworld.com/play/sortezy/">Sortezy</a>, <a href="https://bgameworld.com/play/linkezy/">Linkezy</a>, <a href="https://bgameworld.com/play/lingoezy/">Lingoezy</a>, <a href="https://bgameworld.com/play/mergezy/">Mergezy</a>, <a href="https://bgameworld.com/play/warmezy/">Warmezy</a>, <a href="https://doodlezy.bgameworld.com/">Doodlezy</a>, <a href="https://bgameworld.com/play/when-and-where/">When &amp; Where</a>.</p>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

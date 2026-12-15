@@ -1,6 +1,6 @@
 import { puzzleNumber } from "./letters.ts";
 
-export const GAME_URL = "https://letterezy.bgameworld.com/";
+export const GAME_URL = "https://bgameworld.com/play/letterezy/";
 
 /** Spoiler-free result: stars, score, and one row of squares per word
  *  (its length) with its points — never the words themselves. */

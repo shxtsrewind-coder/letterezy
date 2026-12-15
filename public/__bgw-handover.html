@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Handover</title>
+<script>
+// Loaded once, hidden, by bgameworld.com/play/letterezy/ when the game moved
+// there from letterezy.bgameworld.com. Hands over what this game saved in this browser on the
+// old address, so nobody loses a streak or a saved game.
+(function () {
+  if (parent === window) return;
+  var PREFIXES = ["letterezy."], LEGACY = "sb-hkcvtoozpeybwehqtiif-auth-token", items = {};
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k === LEGACY || PREFIXES.some(function (p) { return k.indexOf(p) === 0; })) items[k] = localStorage.getItem(k);
+    }
+  } catch (e) { /* storage blocked: nothing to hand over */ }
+  parent.postMessage({ bgwHandover: 1, items: items }, "https://bgameworld.com");
+})();
+</script>
