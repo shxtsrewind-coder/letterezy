@@ -330,6 +330,9 @@ export const GamePage: React.FC = () => {
           setTimeout(() => setShowConfetti(false), 1800);
         }
         if (hasProfile) submitDaily(final, s.words.length);
+        // Guests (no name yet) finish too: tell BGameWorld, so the finish is counted and they get the
+        // "play next" card and the join offer. Named players get this from the score submit above.
+        else window.dispatchEvent(new CustomEvent("bgw:finished", { detail: { game: "letterezy" } }));
       } else {
         const f = localSave.get().free;
         if (!f) return;
