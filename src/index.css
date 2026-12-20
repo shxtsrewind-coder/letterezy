@@ -2,8 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body, #root {
+html, body {
   height: 100%;
+}
+
+/* The game grows with its content (it never needs less than the screen). With a fixed 100% height,
+   on short phone screens the About section under the game sat on top of the game's lowest buttons. */
+#root {
+  min-height: 100%;
 }
 
 body {
