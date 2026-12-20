@@ -218,8 +218,23 @@
 .bgw-about .more a:hover{border-color:#1f2328}
 .bgw-about .foot{margin-top:32px;padding-top:16px;border-top:1px solid #e4ded0;font-size:14px;color:#5b616b}
 .bgw-about .foot a{color:#5b616b;margin-right:14px;display:inline-block;margin-bottom:6px}
+</style><style>
+.bgw-xm-lights{position:fixed;left:0;right:0;top:0;height:9px;z-index:2147483000;pointer-events:none;
+  background:radial-gradient(circle,#F43F5E 2.4px,transparent 3.2px) 0 0/42px 9px,radial-gradient(circle,#FCD34D 2.4px,transparent 3.2px) 14px 0/42px 9px,radial-gradient(circle,#4ADE80 2.4px,transparent 3.2px) 28px 0/42px 9px;
+  animation:bgwTw 2.4s steps(2) infinite}
+@keyframes bgwTw{50%{filter:brightness(1.7)}}
+#bgw-xm-snow{position:fixed;inset:0;width:100%;height:100%;z-index:2147482999;pointer-events:none}
+.bgw-about .xm{position:relative;display:grid;align-items:end;min-height:190px;margin:0 0 22px;border-radius:16px;overflow:hidden;background:#0b1630 center/cover no-repeat;color:#fff;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.bgw-about .xm::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,22,48,.92),rgba(11,22,48,.25) 70%)}
+.bgw-about .xm div{position:relative;padding:18px 18px 16px}
+.bgw-about .xm b{display:inline-block;padding:4px 11px;border-radius:999px;background:#E11D48;font-size:13px}
+.bgw-about .xm p{margin:8px 0 0;color:#fff;font-weight:600}
+.bgw-about .xm button{margin-top:10px;padding:6px 12px;border:0;border-radius:999px;background:#fff;color:#0b1630;font:600 13px/1.2 inherit;cursor:pointer}
+.bgw-about .xm small{display:block;margin-top:8px;font-size:11.5px;color:#C9D3EA}
+.bgw-about .xm small a{color:#C9D3EA}
 </style>
       <div class="in">
+        <div class="xm" style="background-image:url('https://images.unsplash.com/photo-1767497505090-54b25051005a?auto=format&fit=crop&w=1360&h=420&q=70')"><div><b>&#127876; Merry Christmas from BGameWorld</b><p>A new Letterezy puzzle every day through the holidays, free for everyone.</p><button type="button" id="bgw-xm-toggle">Turn the snow off</button><small>Photo from <a href="https://unsplash.com/?utm_source=bgameworld&amp;utm_medium=referral" rel="noopener">Unsplash</a></small></div></div>
         <h2 id="bgw-about-title">About Letterezy</h2>
         <p>Letterezy is a free daily word-building game. Everyone gets the same bag of 25 letters each day. Spell words from your rack to score points, place your best letters on the bonus squares, and try to use up every letter in the bag.</p>
         <h3>How to play Letterezy</h3>
@@ -237,6 +252,27 @@
           <a href="/">BGameWorld home</a><a href="/games/">All games</a><a href="/tips/">Puzzle tips</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
         </nav>
       </div>
+      <div class="bgw-xm-lights" aria-hidden="true"></div><canvas id="bgw-xm-snow" aria-hidden="true"></canvas><script>
+(function () {
+  var c = document.getElementById("bgw-xm-snow"), b = document.getElementById("bgw-xm-toggle"), off = false;
+  try { off = localStorage.getItem("bgw-snow") === "off"; } catch (e) {}
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!c) return;
+  if (reduce) { c.remove(); if (b) b.hidden = true; return; }
+  var x = c.getContext("2d"), w, h, f = [];
+  function size() { var r = devicePixelRatio || 1; w = innerWidth; h = innerHeight; c.width = w * r; c.height = h * r; x.setTransform(r, 0, 0, r, 0, 0);
+    f = []; for (var i = 0, n = Math.round(Math.min(45, w / 22)); i < n; i++) f.push({ x: Math.random() * w, y: Math.random() * h, r: .8 + Math.random() * 2, s: .25 + Math.random() * .7, d: Math.random() * 6.28 }); }
+  function label() { if (b) b.textContent = off ? "Turn the snow on" : "Turn the snow off"; c.style.display = off ? "none" : ""; }
+  if (b) b.onclick = function () { off = !off; try { localStorage.setItem("bgw-snow", off ? "off" : "on"); } catch (e) {} label(); };
+  size(); label(); addEventListener("resize", size);
+  (function tick() {
+    if (!off && !document.hidden) { x.clearRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.8)"; x.beginPath();
+      for (var i = 0; i < f.length; i++) { var p = f[i]; p.y += p.s; p.d += .01; p.x += Math.sin(p.d) * .35; if (p.y > h + 4) { p.y = -4; p.x = Math.random() * w; } x.moveTo(p.x, p.y); x.arc(p.x, p.y, p.r, 0, 6.28); }
+      x.fill(); }
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
     </section>
     <noscript>
       <h1>Letterezy — a free daily word game</h1>
